@@ -22,5 +22,4 @@ if type flutter >/dev/null 2>&1; then
 fi
 EOF
 
-  install_nvim_package "dart-lang/dart-vim-plugin"
 }

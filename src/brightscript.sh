@@ -7,8 +7,6 @@ provision_setup_brightscript() {
     return
   fi
 
-  install_nvim_package chooh/brightscript.vim
-
   cat >>~/.vimrc <<"EOF"
 let g:NERDCustomDelimiters = { 'brs': { 'left': "'",'right': ''  }  }
 au BufRead,BufNewFile *.brs set filetype=brs

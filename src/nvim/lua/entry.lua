@@ -45,6 +45,114 @@ end
 -- 此變數由包填充
 -- @upgrade
 local nvim_plugins = {
+  {
+    'dart-lang/dart-vim-plugin',
+    enabled = function()
+      return M.has_config('dart')
+    end,
+  },
+  'posva/vim-vue',
+  'wellle/targets.vim',
+  {
+    'chooh/brightscript.vim',
+    enabled = function()
+      return M.has_config('brightscript')
+    end,
+  },
+  {
+    'hashivim/vim-terraform',
+    enabled = function()
+      return M.has_config('hashi')
+    end,
+  },
+  'cespare/vim-toml',
+  'rust-lang/rust.vim',
+  {
+    'OmniSharp/omnisharp-vim',
+    enabled = function()
+      return M.has_config('dotnet')
+    end,
+  },
+  {
+    'eagletmt/ghcmod-vim',
+    build = 'stack install ghc-mod',
+    enabled = function()
+      return M.has_config('haskell')
+    end,
+  },
+  {
+    'nbouscal/vim-stylish-haskell',
+    enabled = function()
+      return M.has_config('haskell')
+    end,
+  },
+  {
+    'neovimhaskell/haskell-vim',
+    build = 'stylish-haskell --defaults > ~/.stylish-haskell.yaml',
+    enabled = function()
+      return M.has_config('haskell')
+    end,
+  },
+  {
+    'easymotion/vim-easymotion',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'justinmk/vim-sneak',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'luochen1990/rainbow',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'majutsushi/tagbar',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'takac/vim-hardtime',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'tkhren/vim-fake',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'xolox/vim-misc',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'mattn/emmet-vim',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'martinda/Jenkinsfile-vim-syntax',
+    enabled = function()
+      return M.has_config('vim-misc')
+    end,
+  },
+  {
+    'vim-latex/vim-latex',
+    enabled = function()
+      return M.has_config('latex')
+    end,
+  },
   -- https://github.com/mrcjkb/haskell-tools.nvim
   {
     'mrcjkb/haskell-tools.nvim',

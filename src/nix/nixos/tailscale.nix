@@ -1,11 +1,11 @@
-{unstable-pkgs, ...}: {
+{config, lib, unstable-pkgs ? null, pkgs, ...}: lib.mkIf config.provision.tailscale.enable {
   environment.systemPackages = [
-    unstable-pkgs.tailscale
+    (if unstable-pkgs != null then unstable-pkgs else pkgs).tailscale
   ];
 
   # https://nixos.wiki/wiki/Tailscale
   services.tailscale = {
     enable = true;
-    package = unstable-pkgs.tailscale;
+    package = (if unstable-pkgs != null then unstable-pkgs else pkgs).tailscale;
   };
 }

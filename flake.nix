@@ -41,41 +41,6 @@
     llm-agents,
   }: let
     user = builtins.getEnv "USER";
-    base-config = let
-      working-directory = builtins.getEnv "PWD";
-    in
-      if working-directory != ""
-      then "${working-directory}/project/.config"
-      else "";
-    env-config = import ./src/nix/build-env-config.nix {inherit base-config;};
-    nixos-entry-fn = {
-      pkgs,
-      stable-pkgs,
-      system,
-      disko,
-      as-module ? false,
-      env-config,
-    }: let
-      nixgl-pkgs = import nixgl {pkgs = stable-pkgs;};
-    in
-      import ./src/nix/nixos/nixos-entry.nix {
-        inherit
-          ghostty
-          home-manager
-          nixos-hardware
-          nixpkgs
-          unstable
-          nixos-raspberry
-          llm-agents
-          disko
-          nixgl-pkgs
-          pkgs
-          stable-pkgs
-          system
-          env-config
-          ;
-        inherit as-module;
-      };
   in let
     per-system = flake-utils.lib.eachDefaultSystem (
       system: let
@@ -86,30 +51,21 @@
           config.allowUnfree = true;
         };
         devShells = import ./src/nix/shells/main.nix {
-          inherit disko env-config llm-agents nixpkgs pkgs;
-        };
-        nixos-entry = nixos-entry-fn {
-          inherit
-            pkgs
-            stable-pkgs
-            system
-            disko
-            env-config
-            ;
+          inherit disko llm-agents nixpkgs pkgs;
         };
         nixos-systems = import ./src/nix/systems.nix {
           inherit pkgs stable-pkgs nixos-generators system nixpkgs;
         };
       in {
         inherit devShells;
-        nixosConfigurations = nixos-entry;
         packages =
           {
             homeConfigurations."${user}" = home-manager.lib.homeManagerConfiguration {
               inherit pkgs;
               modules = [./src/nix/home-manager/home.nix];
               extraSpecialArgs = {
-                inherit disko env-config ghostty llm-agents nixgl-pkgs nixpkgs pkgs;
+                inherit disko ghostty llm-agents nixgl-pkgs nixpkgs pkgs;
+                unstable-pkgs = pkgs;
               };
             };
             check = pkgs.writeShellApplication {
@@ -124,10 +80,22 @@
   in
     per-system
     // {
-      nixosConfigurations = per-system.nixosConfigurations.${builtins.currentSystem};
+      nixosModules.environmentNode = {pkgs, ...}: {
+        _module.args.unstable-pkgs = import unstable {
+          inherit (pkgs) system;
+          config.allowUnfree = true;
+        };
+        _module.args.llm-agents = llm-agents;
+        imports = [./src/nix/nixos/modules/environment-node.nix];
+      };
+      nixosModules.rp5 = {
+        imports = [
+          {_module.args.nixos-raspberrypi = nixos-raspberry;}
+          nixos-raspberry.lib.int.full-nixos-raspberrypi-config
+          nixos-raspberry.nixosModules.raspberry-pi-5.base
+        ];
+      };
       lib = {
-        envConfig = env-config;
-        nixosEntry = nixos-entry-fn;
         installEnvironment = import ./src/nix/nixos/install-environment.nix {inherit self;};
       };
     };

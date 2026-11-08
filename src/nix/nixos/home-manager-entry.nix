@@ -1,12 +1,12 @@
 {
-  user,
+  config,
+  lib,
   pkgs,
-  home-manager,
-  env-config,
   ...
-}: let
+} @ args: let
+  home-manager = args."home-manager" or null;
   gui-config =
-    if env-config.has-gui
+    if config.provision.gui.enable
     then {
       dconf.settings = {
         "org/gnome/desktop/background" = {
@@ -26,22 +26,32 @@
       };
     }
     else {};
-in {
-  imports = [
-    home-manager.nixosModules.home-manager
-    {
-      home-manager.useGlobalPkgs = true;
-      home-manager.useUserPackages = true;
-      programs.dconf.enable = true;
-      home-manager.users."${user}" =
+  i3-config =
+    if config.provision.gui.enable && config.provision.gui.desktop == "i3"
+    then {
+      xdg.configFile."i3/config".source = ../../config-files/i3-config;
+    }
+    else {};
+in (lib.optionalAttrs (home-manager != null) {
+  imports = lib.optional (home-manager != null) home-manager.nixosModules.home-manager;
+
+  config = lib.mkIf (config.provision.home-manager.enable && home-manager != null) {
+    home-manager.useGlobalPkgs = true;
+    home-manager.useUserPackages = true;
+    programs.dconf.enable = true;
+    home-manager.users."${config.provision.user}" =
         {
-          home.username = "${user}";
-          home.homeDirectory = "/home/${user}";
+          home.username = config.provision.user;
+          home.homeDirectory = "/home/${config.provision.user}";
           home.packages = [];
           home.stateVersion = "26.05";
+          home.file = {
+            ".zshrc".source = ../../config-files/zsh.sh;
+            ".local/share/provision/ps1.sh".source = ../../scripts/misc/ps1.sh;
+          };
           programs.home-manager.enable = true;
-        }
-        // gui-config;
-    }
-  ];
-}
+          }
+          // gui-config
+          // i3-config;
+  };
+})

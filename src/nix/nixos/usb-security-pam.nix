@@ -1,23 +1,13 @@
 {
   pkgs,
   lib,
-  env-config,
+  config,
   ...
 }: let
-  usb-pam-values =
-    if env-config.has-usb-pam
-    then lib.splitString "\n" env-config.usb-pam
-    else [];
-  usb-uuid =
-    if env-config.has-usb-pam
-    then builtins.elemAt usb-pam-values 0
-    else "";
+  usb-uuid = config.provision.usb-pam.uuid;
   # 生成 hash 並寫入 project config：
   # sudo sha256sum /mnt/usbkey/.nixos-auth/keyfile | awk '{print $1}' >> project/.config/usb-pam
-  expected-hash =
-    if env-config.has-usb-pam
-    then builtins.elemAt usb-pam-values 1
-    else "";
+  expected-hash = config.provision.usb-pam.expected-hash;
   usbKeyAuthScript = pkgs.writeShellScript "usb-keyfile-check" ''
     EXPECTED_HASH="${expected-hash}"
     USB_UUID="${usb-uuid}"
@@ -45,10 +35,7 @@
     exit 1
   '';
 in {
-  config =
-    if env-config.has-usb-pam
-    then
-      builtins.trace "套用 USB PAM 規則" {
+  config = lib.mkIf config.provision.usb-pam.enable {
         assertions = [
           {
             assertion = usb-uuid != "";
@@ -73,6 +60,5 @@ in {
           args = ["seteuid" "${usbKeyAuthScript}"];
           order = 100;
         };
-      }
-    else {};
+  };
 }

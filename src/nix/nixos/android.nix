@@ -1,13 +1,14 @@
 # https://nixos.wiki/wiki/Android
 {
   pkgs,
-  user,
+  config,
+  lib,
   ...
-}: {
+}: lib.mkIf config.provision.android.enable {
   programs.adb.enable = true;
-  users.users."${user}".extraGroups = ["adbusers"];
+  users.users."${config.provision.user}".extraGroups = ["adbusers"];
   environment.variables = {
-    ANDROID_HOME = "/home/${user}/Android/Sdk";
+    ANDROID_HOME = "/home/${config.provision.user}/Android/Sdk";
   };
   environment.systemPackages = with pkgs; [
     android-studio

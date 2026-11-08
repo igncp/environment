@@ -1,5 +1,4 @@
 {
-  env-config,
   lib,
   llm-agents,
   nixpkgs,

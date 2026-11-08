@@ -15,7 +15,7 @@ font pango:DejaVu Sans Mono 10
 # 使用滑鼠+$mod將浮動視窗拖曳到想要的位置您也可以使用$mod+右鍵單擊來調整浮動視窗的大小
 floating_modifier $mod
 
-bindsym $mod+Return exec $HOME/development/environment/src/scripts/misc/choose_terminal.sh
+bindsym $mod+Return exec /etc/provision/i3/choose_terminal.sh
 
 bindsym $mod+Shift+semicolon kill
 
@@ -167,10 +167,10 @@ for_window [title="ImageMagick"] floating enable, move position 0 0
 
 bindsym Mod4+BackSpace kill
 
-bindsym Mod1+d exec "$HOME/development/environment/src/scripts/misc/rofi_simple.sh"
+bindsym Mod1+d exec /etc/provision/i3/rofi_simple.sh
 bindsym Mod1+c exec "rofi -show window -font 'hack 20' -theme-str 'window { background-color:#cfc;}'"
 
-bindsym Mod1+Shift+d exec "$HOME/development/environment/src/scripts/misc/rofi_sudo.sh"
+bindsym Mod1+Shift+d exec /etc/provision/i3/rofi_sudo.sh
 
 bindsym $mod+Tab workspace back_and_forth
 
@@ -204,7 +204,7 @@ bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ t
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl s 10%+
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl s 10%-
 
-exec_always --no-startup-id bash -c "$HOME/development/environment/src/scripts/misc/i3_startup.sh"
+exec_always --no-startup-id xsetroot -solid "#333333"
 
 # 適用於 Surface
 exec_always --no-startup-id command -v set-low-res >/dev/null && set-low-res

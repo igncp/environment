@@ -1,8 +1,4 @@
-{
-  nixpkgs,
-  system,
-}: let
-  pkgs = nixpkgs.legacyPackages.${system};
+{pkgs}: let
   mkRustPackage = name: path:
     pkgs.rustPlatform.buildRustPackage {
       pname = name;

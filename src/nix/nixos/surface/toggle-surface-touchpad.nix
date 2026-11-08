@@ -1,6 +1,6 @@
 {
   pkgs,
-  env-config,
+  config,
   ...
 }: let
   touchpadHelper = pkgs.writeShellScriptBin "touchpad-toggle-helper" ''
@@ -55,7 +55,7 @@ in {
 
   security.sudo.extraRules = [
     {
-      users = [env-config.nixos-user];
+      users = [config.provision.user];
       commands = [
         {
           command = "${touchpadHelper}/bin/touchpad-toggle-helper";

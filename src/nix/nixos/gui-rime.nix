@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{config, lib, pkgs, ...}: lib.mkIf config.provision.gui.enable {
   # https://my-rime.vercel.app/?schemaId=jyut6ping3&variantName=%E6%B8%AF
   # 用緊 fcitx5係因為 ibus 同 Hyprland 唔夾
   i18n.inputMethod = {

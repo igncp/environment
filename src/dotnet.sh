@@ -31,5 +31,4 @@ EOF
 alias DotnetRun='dotnet run'
 EOF
 
-  install_nvim_package OmniSharp/omnisharp-vim
 }

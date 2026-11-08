@@ -1,4 +1,4 @@
-{...}: {
+{config, lib, ...}: lib.mkIf (config.provision.gui.enable && config.provision.gui.nvidia.enable) {
   # Make sure opengl is enabled
   hardware.graphics = {
     enable = true;

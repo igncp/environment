@@ -23,10 +23,6 @@ EOF
 alias runghc="stack exec runghc --silent -- -w -ihs"
 EOF
 
-  install_nvim_package eagletmt/ghcmod-vim "stack install ghc-mod"
-  install_nvim_package nbouscal/vim-stylish-haskell
-  install_nvim_package neovimhaskell/haskell-vim "stylish-haskell --defaults > ~/.stylish-haskell.yaml"
-
   cat >>~/.vimrc <<"EOF"
 autocmd BufWritePost *.hs :GhcModCheckAsync
 autocmd BufReadPost *.hs :GhcModCheckAsync

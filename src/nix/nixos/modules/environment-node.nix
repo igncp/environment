@@ -1,0 +1,32 @@
+{
+  imports = [
+    ../../common/gui.nix
+    ../ai.nix
+    ../android.nix
+    ../blocky.nix
+    ../gui-cinnamon.nix
+    ../gui-i3.nix
+    ../gui-lxqt.nix
+    ../gui-nvidia.nix
+    ../gui-rime.nix
+    ../gui-virtualization.nix
+    ../gui.nix
+    ../home-manager-entry.nix
+    ../k3s.nix
+    ../smartd.nix
+    ../tailscale.nix
+    ../usb-security-pam.nix
+    ./backup-client.nix
+    ./backup-server.nix
+    ./common.nix
+    ./development.nix
+    ./express-openvpn.nix
+    ./gaming-hub.nix
+    ./gaming-infra.nix
+    ./kodi.nix
+    ./provision-options.nix
+    ./rp5.nix
+    ./services.nix
+    ./usb-security-luks.nix
+  ];
+}

@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{config, lib, pkgs, ...}: lib.mkIf config.provision.smartd.enable {
   services.smartd = {
     enable = true;
     # "nodev0" 讓 smartd 在找不到裝置時回傳結束代碼 0，而非 17

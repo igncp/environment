@@ -1,50 +1,17 @@
 {
   lib,
   pkgs,
-  system,
-  unstable-pkgs,
-  ghostty,
-  user,
-  nixgl-pkgs,
-  env-config,
+  config,
+  unstable-pkgs ? pkgs,
   ...
-}: let
-  has-nvidia = lib.strings.trim env-config.nvidia == "yes";
-  is-i3 = !env-config.has-cinnamon && !env-config.has-lxqt && !env-config.has-hyprland;
-
-  common-gui = import ../common/gui.nix {
-    include-nixgl = false;
-    skip-hyprland = true;
-    inherit
-      lib
-      pkgs
-      system
-      unstable-pkgs
-      user
-      env-config
-      nixgl-pkgs
-      ghostty
-      ;
-  };
-in
-  {
-    imports =
-      [
-        ./gui-rime.nix
-        ./gui-virtualization.nix
-      ]
-      ++ (lib.optional is-i3 ./gui-i3.nix)
-      ++ (lib.optional env-config.has-lxqt ./gui-lxqt.nix)
-      ++ (lib.optional has-nvidia ./gui-nvidia.nix)
-      ++ (lib.optional env-config.has-cinnamon ./gui-cinnamon.nix);
-
+}: {
+  config = lib.mkMerge [
+    (lib.mkIf config.provision.gui.enable {
     services.flatpak.enable = true;
 
-    environment.systemPackages = common-gui.packages ++ (lib.optional env-config.has-vscode unstable-pkgs.vscode);
+    environment.systemPackages = lib.optional config.provision.gui.vscode.enable unstable-pkgs.vscode;
 
-    fonts.packages = common-gui.fonts;
-
-    programs.hyprland.enable = env-config.has-hyprland;
+    programs.hyprland.enable = config.provision.gui.desktop == "hyprland";
 
     xdg.portal.enable = true;
     xdg.portal.extraPortals = [
@@ -106,30 +73,20 @@ in
     systemd.targets.suspend.enable = false;
     systemd.targets.hibernate.enable = false;
     systemd.targets.hybrid-sleep.enable = false;
-  }
-  // (
-    if env-config.no-1password
-    then {}
-    else {
+    })
+    (lib.mkIf (config.provision.gui.enable && config.provision.gui.onePassword.enable) {
       programs._1password.enable = true;
       programs._1password-gui = {
         enable = true;
-        polkitPolicyOwners = ["${user}"];
+        polkitPolicyOwners = [config.provision.user];
       };
-    }
-  )
-  // (
-    if env-config.has-hyprland
-    then {
+    })
+    (lib.mkIf (config.provision.gui.enable && config.provision.gui.desktop == "hyprland") {
       services.displayManager.defaultSession = "hyprland";
       services.displayManager.sddm.wayland.enable = true;
-    }
-    else {}
-  )
-  // (
-    if is-i3
-    then {
+    })
+    (lib.mkIf (config.provision.gui.enable && config.provision.gui.desktop == "i3") {
       services.displayManager.defaultSession = "none+i3";
-    }
-    else {}
-  )
+    })
+  ];
+}

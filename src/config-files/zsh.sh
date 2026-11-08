@@ -1,12 +1,13 @@
-# https://nixos.wiki/wiki/Locales
-if [ -f /usr/lib/locale/locale-archive ]; then
-  export LOCALE_ARCHIVE=/usr/lib/locale/locale-archive
+# https://upload.wikimedia.org/wikipedia/commons/1/15/Xterm_256color_chart.svg
+for shell_file in /etc/provision/shell_aliases.sh; do
+  if [ -f "$shell_file" ]; then
+    source "$shell_file"
+  fi
+done
+if [ -f /etc/provision/fzf.sh ]; then
+  source /etc/provision/fzf.sh
 fi
 
-export LANG=zh_TW.UTF-8
-export LC_ALL=zh_TW.UTF-8
-
-# https://upload.wikimedia.org/wikipedia/commons/1/15/Xterm_256color_chart.svg
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_COMPDUMP=$HOME/.cache/zsh/.zcompdump-$HOST
 typeset -U path PATH
@@ -123,7 +124,11 @@ precmd () {
 }
 
 if ! type -f provision_get_ps1 &> /dev/null; then
-  source "$HOME"/development/environment/src/scripts/misc/ps1.sh
+  if [ -f /etc/provision/ps1.sh ]; then
+    source /etc/provision/ps1.sh
+  else
+    source "$HOME"/development/environment/src/scripts/misc/ps1.sh
+  fi
 fi
 PS1="\$(provision_get_ps1 \$jobscount)"
 RPROMPT="\$(provision_get_ps1_right)"
@@ -228,3 +233,9 @@ alias ConfirmZsh='read -k 1 "REPLY?你確定嗎？(y/n) "; [[ $REPLY =~ ^[Yy]$ ]
 
 # TERM 值係用嚟移除顏色。冇咗 `-c /config` 就無法登入。
 alias DelugeConsole='podman exec -it -e TERM=vt100 deluge deluge-console -c /config/'
+
+for shell_file in /etc/provision/shell_aliases.sh; do
+  if [ -f "$shell_file" ]; then
+    source "$shell_file"
+  fi
+done

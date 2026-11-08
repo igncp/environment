@@ -1,11 +1,9 @@
 {
-  env-config,
-  is-rp5,
+  config,
   lib,
   ...
-}: let
-in
-  lib.mkIf (env-config.has-k3s-server || env-config.has-k3s-worker) (lib.mkMerge [
+}: {
+  config = lib.mkIf (config.provision.k3s.role != "none") (lib.mkMerge [
     {
       # https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
       networking.firewall.allowedTCPPorts = [
@@ -13,13 +11,11 @@ in
       ];
       services.k3s.enable = true;
     }
-    (
-      if env-config.has-k3s-server
-      then {
-        services.k3s.role = "server";
-      }
-      else {
-        services.k3s.role = "agent";
+    (lib.mkIf (config.provision.k3s.role == "server") {
+      services.k3s.role = "server";
+    })
+    (lib.mkIf (config.provision.k3s.role == "agent") {
+      services.k3s.role = "agent";
         # # 加入 configuration.nix
         # services.k3s = {
         #   serverAddr = "https://192.168.X.X:6443";
@@ -33,13 +29,13 @@ in
         #       endpoint:
         #         - "http://foo:5000"
         # '';
-      }
-    )
-    (lib.mkIf is-rp5 {
+    })
+    (lib.mkIf config.provision.rp5.enable {
       boot.kernelParams = [
         "cgroup_enable=cpuset"
         "cgroup_enable=memory"
         "cgroup_memory=1"
       ];
     })
-  ])
+  ]);
+}

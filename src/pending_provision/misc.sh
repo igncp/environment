@@ -51,7 +51,6 @@ install_system_package pdfgrep
 
 # latex
 install_system_package texlive-most pdflatex
-install_vim_package vim-latex/vim-latex
 
 # brightness
 # https://wiki.archlinux.org/index.php/Backlight#ACPI

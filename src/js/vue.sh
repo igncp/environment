@@ -3,8 +3,6 @@
 set -euo pipefail
 
 provision_setup_js_vue() {
-  install_nvim_package "posva/vim-vue"
-
   cat >>~/.vimrc <<'EOF'
 autocmd filetype vue :set comments=://
 

@@ -3,8 +3,6 @@
 set -euo pipefail
 
 provision_setup_nvim_textobj() {
-  install_nvim_package wellle/targets.vim
-
   # Examples: https://github.com/kana/vim-textobj-user/wiki
 
   cat >>~/.vimrc <<"EOF"

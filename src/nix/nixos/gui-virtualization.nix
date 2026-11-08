@@ -1,29 +1,20 @@
 # https://nixos.wiki/wiki/VirtualBox
 {
-  user,
+  config,
   lib,
-  env-config,
   ...
-}:
-{}
-// (
-  if env-config.has_virtmanager
-  then {
+}: lib.mkMerge [
+  (lib.mkIf config.provision.gui.virtManager.enable {
     programs.virt-manager.enable = true;
-    users.groups.libvirtd.members = ["${user}"];
+    users.groups.libvirtd.members = [config.provision.user];
     virtualisation.libvirtd.enable = true;
     virtualisation.spiceUSBRedirection.enable = true;
-  }
-  else {}
-)
-// (
-  if env-config.has_virtualbox
-  then {
-    users.extraGroups.vboxusers.members = [user];
+  })
+  (lib.mkIf config.provision.gui.virtualBox.enable {
+    users.extraGroups.vboxusers.members = [config.provision.user];
     # virtualisation.virtualbox.guest.enable = true;
     # virtualisation.virtualbox.guest.x11 = true;
     virtualisation.virtualbox.host.enable = true;
     # virtualisation.virtualbox.host.enableExtensionPack = true; # 這需要很長時間才能安裝
-  }
-  else {}
-)
+  })
+]

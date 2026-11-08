@@ -1,46 +1,23 @@
 # Shell 別名應在別名檔案中定義，檢查二進位檔案是否可用
 {
-  env-config,
   llm-agents,
   nixpkgs,
   pkgs,
   disko,
 }: let
-  lua-config = import ../common/lua.nix {
-    inherit env-config pkgs;
-  };
-  lib = pkgs.lib;
-  cli-pkgs = import ../common/cli.nix {
-    inherit disko env-config llm-agents nixpkgs pkgs;
-    lib = pkgs.lib;
-  };
-
   cli-extra-shell = import ./cli-extra.nix {inherit pkgs;};
   python-extra-shell = import ./python.nix {inherit pkgs;};
-  docker-extra-shell = import ./docker.nix {
-    inherit disko env-config lib llm-agents nixpkgs pkgs;
-  };
-
-  go-pkgs = import ../common/go.nix {
-    inherit env-config pkgs;
-    base_config = "";
-  };
 
   is_linux =
     (pkgs.stdenv.hostPlatform.system == "x86_64-linux")
     || (pkgs.stdenv.hostPlatform.system == "aarch64-linux")
     || pkgs.stdenv.hostPlatform.system == "armv7l-linux";
 
-  base_config = "";
-
-  php-pkgs = import ../common/php.nix {
-    inherit env-config pkgs;
-  };
 in
   {
     # For running in environments without Home Manager (e.g. servers)
     environment = pkgs.mkShell {
-      packages = [] ++ cli-pkgs.pkgs-list;
+      packages = [];
     };
 
     ai = pkgs.mkShell {
@@ -54,7 +31,7 @@ in
     };
 
     go = pkgs.mkShell {
-      packages = go-pkgs.pkgs-shell;
+      packages = [];
     };
 
     backup = pkgs.mkShell {
@@ -133,11 +110,11 @@ in
     };
 
     php = pkgs.mkShell {
-      packages = php-pkgs.pkgs-list-full;
+      packages = [];
     };
 
     lua = pkgs.mkShell {
-      packages = lua-config.lua_pkgs;
+      packages = [];
     };
 
     windows = pkgs.mkShell {
@@ -227,6 +204,5 @@ in
       ];
     };
   }
-  // docker-extra-shell
   // cli-extra-shell
   // python-extra-shell

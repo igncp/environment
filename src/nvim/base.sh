@@ -6,12 +6,16 @@ provision_setup_nvim_base() {
   if [ ! -f ~/.check-files/neovim ] || [ ! -f ~/.vimrc ]; then
     mkdir -p ~/.config ~/.vim
     touch ~/.vimrc
-    rm -rf ~/.config/nvim
-    rm -rf ~/.vim/init.vim
-    ln -s ~/.vim ~/.config/nvim
-    ln -s ~/.vimrc ~/.config/nvim/init.vim
     touch ~/.check-files/neovim
   fi
+
+  mkdir -p ~/.config/nvim
+
+  cat >~/.config/nvim/init.vim <<'EOF'
+let &runtimepath = expand('~/.vim') . ',' . &runtimepath
+lua package.path = vim.fn.expand('~/.vim/lua/?.lua') .. ';' .. vim.fn.expand('~/.vim/lua/?/init.lua') .. ';' .. package.path
+source ~/.vimrc
+EOF
 
   cat >>~/.vimrc <<"EOF"
 if has('nvim')

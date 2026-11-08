@@ -2,19 +2,6 @@
 
 set -euo pipefail
 
-install_nvim_package() {
-  REPONAME=$1
-  CMD="${2:-}"
-
-  EXTRA_CMD=""
-  if [ -n "$CMD" ]; then
-    EXTRA_CMD=', build = "'"$CMD"'"'
-  fi
-
-  sed -i "/local nvim_plugins = {/a { '$REPONAME'$EXTRA_CMD }," \
-    ~/.vim/lua/entry.lua
-}
-
 . src/nvim/vim.sh
 . src/nvim/root.sh
 . src/nvim/lua.sh

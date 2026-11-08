@@ -19,6 +19,18 @@ alias FontsList='fc-list'
 alias FontsClearCache='sudo fc-cache -fv'
 EOF
 
+  if type rofi >/dev/null 2>&1; then
+    mkdir -p ~/.config/rofi
+    if [ ! -f ~/.config/rofi/config.rasi ]; then
+      rm -rf ~/rofi_theme
+      git clone https://github.com/dracula/rofi ~/rofi_theme
+      (cd ~/rofi_theme && git reset --hard 459eee3) # @upgrade
+      cp ~/rofi_theme/theme/config1.rasi ~/.config/rofi/config.rasi
+      rm -rf ~/rofi_theme
+      sed -i '/font: /d' ~/.config/rofi/config.rasi
+    fi
+  fi
+
   if [ ! -f "$PROVISION_CONFIG"/gui ]; then
     return
   fi
@@ -39,18 +51,6 @@ EOF
         install_system_package_os cronie crond
         sudo systemctl enable --now cronie
       fi
-    fi
-  fi
-
-  if type rofi >/dev/null 2>&1; then
-    mkdir -p ~/.config/rofi
-    if [ ! -f ~/.config/rofi/config.rasi ]; then
-      rm -rf ~/rofi_theme
-      git clone https://github.com/dracula/rofi ~/rofi_theme
-      (cd ~/rofi_theme && git reset --hard 459eee3) # @upgrade
-      cp ~/rofi_theme/theme/config1.rasi ~/.config/rofi/config.rasi
-      rm -rf ~/rofi_theme
-      sed -i '/font: /d' ~/.config/rofi/config.rasi
     fi
   fi
 

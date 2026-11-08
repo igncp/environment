@@ -1,6 +1,5 @@
-{env-config, ...}:
-if env-config.has-blocky
-then {
+{config, lib, ...}: {
+  config = lib.mkIf config.provision.blocky.enable {
   services.blocky = {
     enable = true;
     settings = {
@@ -31,5 +30,5 @@ then {
   # services.blocky.settings.customDNS.mapping = {
   #   "nas.lan" = "192.168.10.10";
   # };
+  };
 }
-else {}
