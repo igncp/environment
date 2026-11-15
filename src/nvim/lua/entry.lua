@@ -949,7 +949,7 @@ local function go_to_definition_or_tab_if_new()
           if vim.api.nvim_buf_is_loaded(bufnr) and vim.api.nvim_buf_get_name(bufnr) == location.filename then
             vim.api.nvim_set_current_tabpage(tabnr)
             vim.api.nvim_win_set_cursor(win,
-              { location.user_data.targetRange.start.line + 1, location.user_data.targetRange.start.character })
+              { location.lnum, location.col - 1 })
             return
           end
         end
@@ -967,7 +967,7 @@ end
 -- https://github.com/neovim/nvim-lspconfig/tree/master/lsp
 local servers = { { 'lua_ls' }, { 'ts_ls' }, { 'bashls' },
   { 'ruby_lsp' }, { 'sourcekit' }, { 'kotlin_language_server' },
-  { 'gopls' }, { 'rust_analyzer' }, { 'nil_ls', }, { 'phpactor', },
+  { 'gopls' }, { 'rust_analyzer' }, { 'hls' }, { 'nil_ls', }, { 'phpactor', },
   { 'jsonls', {
     {
       handlers = {

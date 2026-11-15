@@ -16,7 +16,17 @@ in {
       services.xserver = {
         enable = true;
         desktopManager.kodi.enable = true;
-        displayManager.lightdm.enable = true;
+        displayManager = {
+          # Kodi 直接使用自動登入的工作階段，不需要 LightDM greeter。
+          lightdm = {
+            enable = true;
+            greeter.enable = false;
+          };
+        };
+      };
+      services.displayManager = {
+        # Kodi 使用 LightDM；避免通用 GUI 設定同時啟用 SDDM。
+        sddm.enable = lib.mkForce false;
       };
       # kodi-rpi 將附加元件和 GLSL 著色器安裝在 share/kodi。
       environment.sessionVariables.KODI_HOME = "${config.services.xserver.desktopManager.kodi.package}/share/kodi";

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+volume_percent=$(pacmd list-sources |
+  ag "\\*" --after=10 |
+  ag "volume:" |
+  ag -v base |
+  ag -r "[0-9]+%" -o |
+  head -n 1)
+volume=${volume_percent%%%}
+
+if [ "$volume" -ge 70 ]; then
+  volume_text="$volume_percent"
+else
+  volume_text="<span color=\"#ffacae\">$volume_percent</span>"
+fi
+
+echo "🎙️ $volume_text |"

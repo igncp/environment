@@ -178,7 +178,7 @@ bar {
   binding_mode_indicator no # 否則改變模式時顯示緊急
   font pango:Monospace 10
   mode hide
-  status_command i3blocks
+  status_command i3blocks -c /etc/provision/i3blocks-config
   modifier Mod4
   separator_symbol " | "
   strip_workspace_numbers yes
@@ -205,6 +205,8 @@ bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl s 10%+
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl s 10%-
 
 exec_always --no-startup-id xsetroot -solid "#333333"
+exec --no-startup-id /etc/provision/wallpaper_update.sh
+exec --no-startup-id sh -c 'command -v copyq >/dev/null && copyq'
 
 # 適用於 Surface
 exec_always --no-startup-id command -v set-low-res >/dev/null && set-low-res

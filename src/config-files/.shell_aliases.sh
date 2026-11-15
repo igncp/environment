@@ -78,18 +78,23 @@ alias GitAutoPush="$HOME/development/environment/src/scripts/git_auto_push.sh"
 
 export GIT_PAGER=less
 
-GitAdd() { git add -A "$@"; git status -u; }
+GitAdd() {
+  git add -A "$@"
+  git status -u
+}
 GitCloneRepo() {
-  SOURCE=$1; TARGET=$2;
-  rm -rf "$TARGET"; mkdir -p "$TARGET";
+  SOURCE=$1
+  TARGET=$2
+  rm -rf "$TARGET"
+  mkdir -p "$TARGET"
   cp -r "$SOURCE"/.git "$TARGET"
   cd "$TARGET" && git reset --hard
   echo "已移至目標目錄：$TARGET"
 }
 GitFilesAddedDiff() {
-  GitAddAll 2>&1 >/dev/null;
-  R_PATH="$(git rev-parse --show-toplevel)";
-  git diff --name-only --diff-filter=A "$@" | sed "s|^|$R_PATH/|";
+  GitAddAll 2>&1 >/dev/null
+  R_PATH="$(git rev-parse --show-toplevel)"
+  git diff --name-only --diff-filter=A "$@" | sed "s|^|$R_PATH/|"
 }
 GitDiff() { git diff --color "$@"; }
 GitsShow() { git show --color "$@"; }
@@ -97,29 +102,42 @@ GitOpenStatusFiles() { "$EDITOR" -p $(git status --porcelain "$1" | grep -vE "^ 
 GitPrintRemoteUrl() { git config --get "remote.${1:-origin}.url"; }
 GitRemoteReset() {
   REMOTE_URL="$1"
-  REMOTE_NAME="${2:-origin}";
-  git remote rm "$REMOTE_NAME";
-  git remote add "$REMOTE_NAME" "$REMOTE_URL";
+  REMOTE_NAME="${2:-origin}"
+  git remote rm "$REMOTE_NAME"
+  git remote add "$REMOTE_NAME" "$REMOTE_URL"
   git remote -v
 }
 GitRemoteConvertToPrivate() {
   CURRENT_REMOTE=$(git config --get "remote.origin.url")
   NEW_REMOTE=$(echo "$CURRENT_REMOTE" | sed 's|_private.git$|.git|' | sed 's|\.git$|_private.git|')
-  git remote rm origin; git remote add origin "$NEW_REMOTE";
+  git remote rm origin
+  git remote add origin "$NEW_REMOTE"
   git remote -v
 }
 GitRemoteConvertToPublic() {
   CURRENT_REMOTE=$(git config --get "remote.origin.url")
   NEW_REMOTE=$(echo "$CURRENT_REMOTE" | sed 's|_private.git$|.git|')
-  git remote rm origin; git remote add origin "$NEW_REMOTE";
+  git remote rm origin
+  git remote add origin "$NEW_REMOTE"
   git remote -v
 }
-GitResetLastCommit() { LAST_COMMIT_MESSAGE=$(git log -1 --pretty=%B); git reset --soft HEAD^; git add -A .; git commit -m "$LAST_COMMIT_MESSAGE" "$@"; }
-GitRevertCode() { git reset "$1"; rm -rf "$1"; git checkout -- "$1"; git status; }
+GitResetLastCommit() {
+  LAST_COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+  git reset --soft HEAD^
+  git add -A .
+  git commit -m "$LAST_COMMIT_MESSAGE" "$@"
+}
+GitRevertCode() {
+  git reset "$1"
+  rm -rf "$1"
+  git checkout -- "$1"
+  git status
+}
 GitFilesByAuthor() {
-  DEFAULT_AUTHOR="$(git config user.name)"; AUTHOR="${1:-$DEFAULT_AUTHOR}"
+  DEFAULT_AUTHOR="$(git config user.name)"
+  AUTHOR="${1:-$DEFAULT_AUTHOR}"
   git log --pretty="%H" --author="$AUTHOR" | while read -r commit_hash; do
-    git show --oneline --name-only "$commit_hash" | tail -n+2;
+    git show --oneline --name-only "$commit_hash" | tail -n+2
   done | sort | uniq | grep .
 }
 GitFilesByAuthorLatest() {
@@ -157,8 +175,8 @@ unalias g gd gn gx 2>/dev/null || true
 
 gx() {
   BRANCH=${1:-main}
-  git merge "$BRANCH";
-  git reset "$(git merge-base HEAD "$BRANCH")";
+  git merge "$BRANCH"
+  git reset "$(git merge-base HEAD "$BRANCH")"
 }
 
 gd() { git diff "${1:-HEAD}" "${@:2}"; }
@@ -170,7 +188,7 @@ GitBranchOrder() {
     sed "s|refs/remotes/origin/||" |
     grep -v ";HEAD$" |
     column -s ";" -t |
-    tac | less;
+    tac | less
 }
 
 __gw_get_repo_name() {
@@ -182,7 +200,10 @@ alias gw='git worktree'
 alias gwl='git worktree list'
 gwn() {
   local branch_name="$1"
-  if [ -z "$branch_name" ]; then echo "用法：gwn <分支名稱>"; return 1; fi
+  if [ -z "$branch_name" ]; then
+    echo "用法：gwn <分支名稱>"
+    return 1
+  fi
   local repo_name="$(__gw_get_repo_name)"
   local worktree_path="$(mktemp -d "$(git rev-parse --show-toplevel)"/../${repo_name}__XXXXXX)"
   git worktree add "$worktree_path" -b "$branch_name"
@@ -203,7 +224,10 @@ gwr() {
 }
 gwo() {
   local branch_name="$1"
-  if [ -z "$branch_name" ]; then echo "用法：gwo <現有分支名稱>"; return 1; fi
+  if [ -z "$branch_name" ]; then
+    echo "用法：gwo <現有分支名稱>"
+    return 1
+  fi
   local repo_name="$(__gw_get_repo_name)"
   local worktree_path="$(mktemp -d "$(git rev-parse --show-toplevel)"/../${repo_name}__XXXXXX)"
   git worktree add "$worktree_path" "$branch_name"
@@ -1037,3 +1061,5 @@ SSHForward() {
   echo "正在轉送連接埠至 $host..."
   ssh -N "${args[@]}" "$host"
 }
+
+alias GeoInfo='curl -s ipinfo.io | jq .'

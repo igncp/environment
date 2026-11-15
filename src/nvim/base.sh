@@ -11,17 +11,17 @@ provision_setup_nvim_base() {
 
   mkdir -p ~/.config/nvim
 
+  rm -f ~/.config/nvim/init.vim
   cat >~/.config/nvim/init.vim <<'EOF'
 let &runtimepath = expand('~/.vim') . ',' . &runtimepath
 lua package.path = vim.fn.expand('~/.vim/lua/?.lua') .. ';' .. vim.fn.expand('~/.vim/lua/?/init.lua') .. ';' .. package.path
 source ~/.vimrc
-EOF
-
-  cat >>~/.vimrc <<"EOF"
 if has('nvim')
   lua require("entry")
 endif
+EOF
 
+  cat >>~/.vimrc <<"EOF"
 " ctrlp
   let g:ctrlp_map = '<c-p>'
   let g:ctrlp_cmd = 'CtrlP'

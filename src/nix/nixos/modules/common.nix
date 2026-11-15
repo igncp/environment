@@ -15,7 +15,6 @@
   services.tailscale = {
     enable = true;
     package = lib.mkDefault unstable-pkgs.tailscale;
-    extraSetFlags = ["--accept-dns=false"];
   };
 
   programs.direnv.enable = true;

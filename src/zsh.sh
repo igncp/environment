@@ -36,10 +36,6 @@ provision_setup_zsh() {
 
   cat ~/development/environment/src/config-files/zsh.sh >>~/.zshrc
 
-  if [ "$IS_NIXOS" != "1" ]; then
-    echo "alias GeoInfo='curl -s ipinfo.io | jq .'" >>~/.zshrc
-  fi
-
   echo "SHELL=$(which zsh)" >>~/.zshrc
 
   IS_ZSH="$(echo $SHELL | grep zsh || true)"

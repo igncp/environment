@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+if ! command -v docker &>/dev/null; then
+  exit 0
+fi
+
+running_containers=$(docker ps -q | wc -l)
+if [ "$running_containers" -gt 0 ]; then
+  echo "🐋 $running_containers |"
+fi

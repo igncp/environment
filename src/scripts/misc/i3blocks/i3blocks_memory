@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+free -h | ag 'Mem' | awk '{ print "🪣 "$4" |"; }'

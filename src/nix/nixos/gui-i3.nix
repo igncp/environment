@@ -1,4 +1,10 @@
-{config, lib, pkgs, ...}: lib.mkIf (config.provision.gui.enable && config.provision.gui.desktop == "i3") {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+lib.mkIf (config.provision.gui.enable && config.provision.gui.desktop == "i3") {
   environment.systemPackages = with pkgs; [
     pasystray
     picom
@@ -17,6 +23,14 @@
   };
 
   environment.etc."provision/i3-config".source = ../../config-files/i3-config;
+  environment.etc."provision/i3blocks-config".source =
+    ../../config-files/i3blocks-config;
+  environment.etc."provision/i3blocks" = {
+    source = pkgs.runCommand "i3blocks-scripts" {} ''
+      cp -r ${../../scripts/misc/i3blocks} "$out"
+      chmod 0755 "$out"/*
+    '';
+  };
   environment.etc."provision/i3/choose_terminal.sh" = {
     source = ../../scripts/misc/choose_terminal.sh;
     mode = "0755";

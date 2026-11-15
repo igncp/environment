@@ -239,3 +239,7 @@ for shell_file in /etc/provision/shell_aliases.sh; do
     source "$shell_file"
   fi
 done
+
+if type fzf &> /dev/null; then
+  eval "$(fzf --zsh)"
+fi
