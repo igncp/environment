@@ -20,6 +20,11 @@
       environment.systemPackages = [
         llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode
       ];
+
+      systemd.tmpfiles.rules = [
+        "d /home/${config.provision.user}/.config/opencode 0755 ${config.provision.user} ${config.provision.user} - -"
+        "L+ /home/${config.provision.user}/.config/opencode/AGENTS.md - - - - ${../../config-files/opencode-agents.md}"
+      ];
     })
   ];
 }

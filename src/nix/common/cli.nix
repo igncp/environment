@@ -57,6 +57,8 @@
     scc # https://github.com/boyter/scc
     sd # https://github.com/chmln/sd
     shfmt # https://github.com/mvdan/sh
+    sops # https://github.com/getsops/sops
+    ssh-to-age # https://github.com/Mic92/ssh-to-age
     statix # https://github.com/oppiliappan/statix.git
     taskwarrior3 # https://github.com/GothenburgBitFactory/taskwarrior
     tldr # https://github.com/tldr-pages/tldr

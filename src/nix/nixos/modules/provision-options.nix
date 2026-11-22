@@ -37,6 +37,8 @@
       go.enable = lib.mkEnableOption "Go 開發工具";
     };
 
+    portable-screen.enable = lib.mkEnableOption "可攜式螢幕常用別名";
+
     k3s.role = lib.mkOption {
       type = lib.types.enum ["none" "server" "agent"];
       default = "none";

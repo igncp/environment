@@ -1,8 +1,7 @@
-{
-  pkgs,
-  nixos-hardware,
-  ...
-}: let
+{pkgs, ...} @ args: let
+  is-surface = args.is-surface or false;
+  nixos-hardware = args.nixos-hardware or null;
+
   custom-resolution-script = pkgs.writeShellScriptBin "set-low-res" ''
     #!/usr/bin/env bash
     DISPLAY=:0 ${pkgs.xorg.xrandr}/bin/xrandr --output eDP-1 --mode 1280x800
@@ -17,41 +16,46 @@
     terminal = false;
     categories = ["Settings" "HardwareSettings"];
   };
-in {
-  imports = [
-    nixos-hardware.nixosModules.microsoft-surface-go
-    ./surface/toggle-surface-touchpad.nix
-  ];
+in
+  if is-surface
+  then {
+    imports = [
+      nixos-hardware.nixosModules.microsoft-surface-go
+      ./surface/toggle-surface-touchpad.nix
+    ];
 
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+    systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
 
-  powerManagement.enable = true;
-  hardware.graphics.enable = true;
+    powerManagement.enable = true;
+    hardware.graphics.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    terminator
-    mesa-demos # 用於檢查 EGL 和 OpenGL 驅動
-    surface-control
+    provision.portable-screen.enable = true;
 
-    custom-resolution-script
-    custom-resolution-shortcut
-  ];
-  services.udev.packages = [
-    pkgs.iptsd
-    pkgs.surface-control
-  ];
-  systemd.packages = [
-    pkgs.iptsd
-  ];
+    environment.systemPackages = with pkgs; [
+      terminator
+      mesa-demos # 用於檢查 EGL 和 OpenGL 驅動
+      surface-control
 
-  # 修正闔上螢幕時的 CPU 問題
-  services.logind = {
-    lidSwitch = "ignore";
-    lidSwitchExternalPower = "ignore";
-    lidSwitchDocked = "ignore";
-    suspendKey = "ignore";
-    suspendKeyLongPress = "ignore";
-  };
+      custom-resolution-script
+      custom-resolution-shortcut
+    ];
+    services.udev.packages = [
+      pkgs.iptsd
+      pkgs.surface-control
+    ];
+    systemd.packages = [
+      pkgs.iptsd
+    ];
 
-  hardware.microsoft-surface.kernelVersion = "stable";
-}
+    # 修正闔上螢幕時的 CPU 問題
+    services.logind = {
+      lidSwitch = "ignore";
+      lidSwitchExternalPower = "ignore";
+      lidSwitchDocked = "ignore";
+      suspendKey = "ignore";
+      suspendKeyLongPress = "ignore";
+    };
+
+    hardware.microsoft-surface.kernelVersion = "stable";
+  }
+  else {}

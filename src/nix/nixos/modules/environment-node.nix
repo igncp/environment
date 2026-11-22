@@ -1,8 +1,10 @@
 {
   imports = [
     ../../common/gui.nix
+    ../ssh-keys-request.nix
     ../ai.nix
     ../android.nix
+    ../attic.nix
     ../blocky.nix
     ../gui-cinnamon.nix
     ../gui-i3.nix
@@ -13,6 +15,9 @@
     ../gui.nix
     ../home-manager-entry.nix
     ../k3s.nix
+    ../nixos-surface.nix
+    ../portable-screen.nix
+    ../remote-builder.nix
     ../smartd.nix
     ../tailscale.nix
     ../usb-security-pam.nix
@@ -21,6 +26,7 @@
     ./common.nix
     ./development.nix
     ./express-openvpn.nix
+    ./forgejo-ci.nix
     ./gaming-hub.nix
     ./gaming-infra.nix
     ./kodi.nix

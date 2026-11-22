@@ -30,6 +30,7 @@
         gamemode
         mangohud
         gamescope
+        stellarium
       ];
     })
   ];

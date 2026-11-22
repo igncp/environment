@@ -24,6 +24,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -39,6 +43,7 @@
     disko,
     nixos-raspberry,
     llm-agents,
+    sops-nix,
   }: let
     user = builtins.getEnv "USER";
   in let
@@ -86,8 +91,13 @@
           config.allowUnfree = true;
         };
         _module.args.llm-agents = llm-agents;
-        imports = [./src/nix/nixos/modules/environment-node.nix];
+        _module.args.nixos-hardware = nixos-hardware;
+        imports = [
+          ./src/nix/nixos/modules/environment-node.nix
+          sops-nix.nixosModules.sops
+        ];
       };
+      nixosModules.sops = sops-nix.nixosModules.sops;
       nixosModules.rp5 = {
         imports = [
           {_module.args.nixos-raspberrypi = nixos-raspberry;}

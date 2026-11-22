@@ -21,6 +21,12 @@ EOF
     mkdir -p "$HOME/.config/copilot-restricted/agents"
     cp -r $HOME/development/environment/src/config-files/ai-prompts/* "$HOME/.config/copilot-restricted/agents/"
 
+    if [ "$IS_NIXOS" != "1" ]; then
+      mkdir -p "$HOME/.config/opencode"
+      cp "$HOME/development/environment/src/config-files/opencode-agents.md" \
+        "$HOME/.config/opencode/AGENTS.md"
+    fi
+
     mkdir -p "$HOME/.config/opencode/commands"
     rm -rf "$HOME/.config/opencode/commands"/*
     for PROMPT_FILE in "$HOME"/development/environment/src/config-files/ai-prompts/*; do

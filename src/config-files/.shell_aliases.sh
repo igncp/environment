@@ -1062,4 +1062,6 @@ SSHForward() {
   ssh -N "${args[@]}" "$host"
 }
 
+export RCLONE_PROGRESS=true
+
 alias GeoInfo='curl -s ipinfo.io | jq .'

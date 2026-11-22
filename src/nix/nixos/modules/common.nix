@@ -17,6 +17,7 @@
     package = lib.mkDefault unstable-pkgs.tailscale;
   };
 
+  system.stateVersion = "26.05";
   programs.direnv.enable = true;
 
   environment.systemPackages = with unstable-pkgs; [
@@ -24,6 +25,10 @@
     tmux
     neovim
     jq
+    htop
+    tailscale
+    git
+    fzf
   ];
 
   programs.zsh.enable = true;
@@ -55,6 +60,12 @@
   '';
 
   time.timeZone = lib.mkDefault "Asia/Hong_Kong";
+
+  nix.gc = {
+    automatic = true;
+    dates = "daily"; # systemd timer 語法
+    options = "--delete-older-than 2d";
+  };
 
   nix.settings.experimental-features = [
     "nix-command"

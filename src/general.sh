@@ -271,8 +271,6 @@ EOF
       done <"$PROVISION_CONFIG"/ssh-keys-request
     fi
   fi
-
-  export RCLONE_PROGRESS=true
 EOF
 
   cat ~/.shellrc | sed 's|$PROVISION_CONFIG|'"$PROVISION_CONFIG"'|' | sponge ~/.shellrc
