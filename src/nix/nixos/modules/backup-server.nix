@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.provision.backup-server;
@@ -33,6 +34,7 @@ in {
 
   config = lib.mkIf cfg.enable (lib.mkMerge [
     {
+      environment.systemPackages = [pkgs.borgbackup];
       services.borgbackup.repos = cfg.borg.repositories;
     }
     (lib.mkIf cfg.minio.enable {

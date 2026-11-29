@@ -39,6 +39,7 @@
   };
   programs.zsh.interactiveShellInit = ''
     source /etc/provision/zsh.sh
+    export NIX_PATH='nixpkgs=${unstable-pkgs.path}'
   '';
   programs.zsh.promptInit = ''
     source /etc/provision/ps1.sh
@@ -71,6 +72,14 @@
     "nix-command"
     "flakes"
   ];
+
+  # 讓 <nixpkgs> 在所有環境主機都能使用，不再依賴 nix-channel。
+  # registry 由 `nixpkgs.flake.setFlakeRegistry` 自動指向建置用的 nixpkgs。
+  nix.channel.enable = false;
+  nix.settings.nix-path = ["nixpkgs=${unstable-pkgs.path}"];
+  environment.sessionVariables = {
+    NIX_PATH = lib.mkForce "nixpkgs=${unstable-pkgs.path}";
+  };
 
   users.users.igncp = {
     isNormalUser = true;

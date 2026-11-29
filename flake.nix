@@ -103,7 +103,10 @@
           {_module.args.nixos-raspberrypi = nixos-raspberry;}
           nixos-raspberry.lib.int.full-nixos-raspberrypi-config
           nixos-raspberry.nixosModules.raspberry-pi-5.base
+          nixos-raspberry.nixosModules.raspberry-pi-5.display-vc4
         ];
+        # kernelboot 會在每次 switch 複製所有 generation，改用 kernel。
+        boot.loader.raspberry-pi.bootloader = "kernel";
       };
       lib = {
         installEnvironment = import ./src/nix/nixos/install-environment.nix {inherit self;};

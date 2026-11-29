@@ -30,6 +30,7 @@
     ./gaming-hub.nix
     ./gaming-infra.nix
     ./kodi.nix
+    ./observability.nix
     ./provision-options.nix
     ./rp5.nix
     ./services.nix

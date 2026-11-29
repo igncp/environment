@@ -56,15 +56,24 @@ in {
           youtube
           inputstream-adaptive # 強烈建議安裝，讓 YouTube 能以 1080p 與 4K 串流。
         ]);
+      # withPackages 只會包 kodi/kodi-standalone，補回 Kodi 的 remote 工具。
+      environment.systemPackages = [
+        (pkgs.linkFarm "kodi-remote-tools" (
+          map (name: {
+            name = "bin/${name}";
+            path = "${pkgs.kodi}/bin/${name}";
+          }) [
+            "kodi-ps3remote"
+            "kodi-wiiremote"
+            "kodi-send"
+            "kodi-TexturePacker"
+            "TexturePacker"
+          ]
+        ))
+      ];
     }
     (lib.optionalAttrs (options ? hardware.raspberry-pi) (lib.mkIf config.provision.rp5.enable {
-      services.xserver = {
-        videoDrivers = ["modesetting"];
-        # Pi 5 的 V3D 是 card0，HDMI/KMS 顯示控制器是 card1。
-        deviceSection = ''
-          Option "kmsdev" "/dev/dri/card1"
-        '';
-      };
+      services.xserver.videoDrivers = ["modesetting"];
       # 在核心模組層級停用有問題的省電功能。
       # 否則 Wi-Fi 驅動程式有時會使開機程序停滯。
       boot.kernelParams = ["brcmfmac.feature_disable=0x82000"];
